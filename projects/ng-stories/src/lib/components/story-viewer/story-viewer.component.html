@@ -28,11 +28,14 @@
       />
       <video
         *ngIf="currentItemType === 'video'"
+        #videoEl
         [src]="currentItemUrl"
         class="story-media"
         autoplay
         muted
         playsinline
+        (loadedmetadata)="onVideoLoaded(videoEl)"
+        (ended)="next()"
       ></video>
     </div>
 

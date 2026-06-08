@@ -29,6 +29,8 @@ export class StoryViewerComponent implements OnInit, OnDestroy {
   progress = 0;
 
   private paused = false;
+  private isVideo = false;
+  private videoEl: HTMLVideoElement | null = null;
   private timer: ReturnType<typeof setInterval> | null = null;
   private holdTimeout: ReturnType<typeof setTimeout> | null = null;
   private isHolding = false;
@@ -54,12 +56,44 @@ export class StoryViewerComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.groupIndex = this.startIndex;
-    this.startTimer();
+    this.isVideo = this.currentItemType === 'video';
+    if (!this.isVideo) this.startTimer();
   }
 
   ngOnDestroy(): void {
     this.stopTimer();
     this.clearHoldTimeout();
+  }
+
+  onVideoLoaded(el: HTMLVideoElement): void {
+    this.videoEl = el;
+    this.isVideo = true;
+    // Use actual video duration for the progress bar
+    const duration = (el.duration || 5) * 1000;
+    this.startTimerWithDuration(duration);
+  }
+
+  next(): void {
+    const group = this.currentGroup;
+    if (this.itemIndex < group.items.length - 1) {
+      this.itemIndex++;
+      this.videoEl = null;
+      this.isVideo = this.currentItemType === 'video';
+      if (!this.isVideo) this.startTimer();
+      else this.progress = 0;
+    } else if (this.groupIndex < this.stories.length - 1) {
+      group.seen = true;
+      this.groupIndex++;
+      this.itemIndex = 0;
+      this.videoEl = null;
+      this.isVideo = this.currentItemType === 'video';
+      if (!this.isVideo) this.startTimer();
+      else this.progress = 0;
+    } else {
+      group.seen = true;
+      this.close();
+    }
+    this.cdr.markForCheck();
   }
 
   barWidth(i: number): number {
@@ -74,6 +108,7 @@ export class StoryViewerComponent implements OnInit, OnDestroy {
     this.holdTimeout = setTimeout(() => {
       this.isHolding = true;
       this.paused = true;
+      if (this.videoEl) this.videoEl.pause();
       this.cdr.markForCheck();
     }, 200);
   }
@@ -83,6 +118,7 @@ export class StoryViewerComponent implements OnInit, OnDestroy {
     if (this.isHolding) {
       this.isHolding = false;
       this.paused = false;
+      if (this.videoEl) this.videoEl.play();
       this.cdr.markForCheck();
     } else {
       side === 'left' ? this.prev() : this.next();
@@ -91,46 +127,42 @@ export class StoryViewerComponent implements OnInit, OnDestroy {
 
   close(): void {
     this.stopTimer();
-    this.closed.emit();
-  }
-
-  private next(): void {
-    const group = this.currentGroup;
-    if (this.itemIndex < group.items.length - 1) {
-      this.itemIndex++;
-      this.startTimer();
-    } else if (this.groupIndex < this.stories.length - 1) {
-      group.seen = true;
-      this.groupIndex++;
-      this.itemIndex = 0;
-      this.startTimer();
-    } else {
-      group.seen = true;
-      this.close();
+    if (this.videoEl) {
+      this.videoEl.pause();
+      this.videoEl = null;
     }
+    this.closed.emit();
   }
 
   private prev(): void {
     if (this.itemIndex > 0) {
       this.itemIndex--;
-      this.startTimer();
     } else if (this.groupIndex > 0) {
       this.groupIndex--;
       this.itemIndex = this.currentGroup.items.length - 1;
-      this.startTimer();
     }
+    this.videoEl = null;
+    this.isVideo = this.currentItemType === 'video';
+    if (!this.isVideo) this.startTimer();
+    else this.progress = 0;
+    this.cdr.markForCheck();
   }
 
   private startTimer(): void {
+    this.startTimerWithDuration(this.itemDuration);
+  }
+
+  private startTimerWithDuration(duration: number): void {
     this.progress = 0;
     this.paused = false;
     this.stopTimer();
     this.timer = setInterval(() => {
       if (!this.paused) {
-        this.progress += (this.TICK / this.itemDuration) * 100;
+        this.progress += (this.TICK / duration) * 100;
         if (this.progress >= 100) {
           this.progress = 100;
-          this.next();
+          if (!this.isVideo) this.next();
+          // for video, (ended) event drives next()
         }
         this.cdr.markForCheck();
       }

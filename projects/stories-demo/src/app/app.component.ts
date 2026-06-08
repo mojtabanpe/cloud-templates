@@ -18,6 +18,7 @@ export class AppComponent {
       user: { name: 'alice', avatar: 'assets/avatars/alice.svg' },
       items: [
         { url: 'assets/stories/alice-1.svg', type: 'image' },
+        { url: 'assets/stories/alice-video.webm', type: 'video' },
         { url: 'assets/stories/alice-2.svg', type: 'image' },
       ],
     },
@@ -26,6 +27,7 @@ export class AppComponent {
       user: { name: 'bob', avatar: 'assets/avatars/bob.svg' },
       items: [
         { url: 'assets/stories/bob-1.svg', type: 'image', duration: 6000 },
+        { url: 'assets/stories/bob-video.webm', type: 'video' },
         { url: 'assets/stories/bob-2.svg', type: 'image' },
         { url: 'assets/stories/bob-3.svg', type: 'image' },
       ],
@@ -53,6 +55,7 @@ export class AppComponent {
       user: { name: 'frank', avatar: 'assets/avatars/frank.svg' },
       items: [
         { url: 'assets/stories/frank-1.svg', type: 'image' },
+        { url: 'assets/stories/frank-video.webm', type: 'video' },
         { url: 'assets/stories/frank-2.svg', type: 'image' },
         { url: 'assets/stories/frank-3.svg', type: 'image' },
       ],
