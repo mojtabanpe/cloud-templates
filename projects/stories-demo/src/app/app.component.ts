@@ -15,46 +15,46 @@ export class AppComponent {
   stories: StoryGroup[] = [
     {
       id: '1',
-      user: { name: 'alice', avatar: 'https://i.pravatar.cc/150?img=1' },
+      user: { name: 'alice', avatar: 'assets/avatars/alice.svg' },
       items: [
-        { url: 'https://picsum.photos/seed/alice1/400/720', type: 'image' },
-        { url: 'https://picsum.photos/seed/alice2/400/720', type: 'image' },
+        { url: 'assets/stories/alice-1.svg', type: 'image' },
+        { url: 'assets/stories/alice-2.svg', type: 'image' },
       ],
     },
     {
       id: '2',
-      user: { name: 'bob', avatar: 'https://i.pravatar.cc/150?img=3' },
+      user: { name: 'bob', avatar: 'assets/avatars/bob.svg' },
       items: [
-        { url: 'https://picsum.photos/seed/bob1/400/720', type: 'image', duration: 7000 },
-        { url: 'https://picsum.photos/seed/bob2/400/720', type: 'image' },
-        { url: 'https://picsum.photos/seed/bob3/400/720', type: 'image' },
+        { url: 'assets/stories/bob-1.svg', type: 'image', duration: 6000 },
+        { url: 'assets/stories/bob-2.svg', type: 'image' },
+        { url: 'assets/stories/bob-3.svg', type: 'image' },
       ],
     },
     {
       id: '3',
-      user: { name: 'carol', avatar: 'https://i.pravatar.cc/150?img=5' },
-      items: [{ url: 'https://picsum.photos/seed/carol1/400/720', type: 'image' }],
+      user: { name: 'carol', avatar: 'assets/avatars/carol.svg' },
+      items: [{ url: 'assets/stories/carol-1.svg', type: 'image' }],
     },
     {
       id: '4',
-      user: { name: 'dave', avatar: 'https://i.pravatar.cc/150?img=7' },
+      user: { name: 'dave', avatar: 'assets/avatars/dave.svg' },
       items: [
-        { url: 'https://picsum.photos/seed/dave1/400/720', type: 'image' },
-        { url: 'https://picsum.photos/seed/dave2/400/720', type: 'image' },
+        { url: 'assets/stories/dave-1.svg', type: 'image' },
+        { url: 'assets/stories/dave-2.svg', type: 'image' },
       ],
     },
     {
       id: '5',
-      user: { name: 'eva', avatar: 'https://i.pravatar.cc/150?img=9' },
-      items: [{ url: 'https://picsum.photos/seed/eva1/400/720', type: 'image' }],
+      user: { name: 'eva', avatar: 'assets/avatars/eva.svg' },
+      items: [{ url: 'assets/stories/eva-1.svg', type: 'image' }],
     },
     {
       id: '6',
-      user: { name: 'frank', avatar: 'https://i.pravatar.cc/150?img=11' },
+      user: { name: 'frank', avatar: 'assets/avatars/frank.svg' },
       items: [
-        { url: 'https://picsum.photos/seed/frank1/400/720', type: 'image' },
-        { url: 'https://picsum.photos/seed/frank2/400/720', type: 'image' },
-        { url: 'https://picsum.photos/seed/frank3/400/720', type: 'image' },
+        { url: 'assets/stories/frank-1.svg', type: 'image' },
+        { url: 'assets/stories/frank-2.svg', type: 'image' },
+        { url: 'assets/stories/frank-3.svg', type: 'image' },
       ],
     },
   ];
