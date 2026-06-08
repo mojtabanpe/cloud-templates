@@ -1,0 +1,16 @@
+<div class="stories-bar">
+  <div
+    class="story-avatar"
+    *ngFor="let group of stories; let i = index"
+    (click)="open(i)"
+    role="button"
+    [attr.aria-label]="group.user.name + '\'s story'"
+    tabindex="0"
+    (keydown.enter)="open(i)"
+  >
+    <div class="avatar-ring" [class.seen]="group.seen">
+      <img [src]="group.user.avatar" [alt]="group.user.name" class="avatar-img" />
+    </div>
+    <span class="avatar-name">{{ group.user.name }}</span>
+  </div>
+</div>

@@ -1,0 +1,37 @@
+<div class="demo-shell">
+
+  <header class="demo-header">
+    <span class="logo">&#9679; Stories</span>
+    <div class="header-icons">
+      <span>&#9825;</span>
+      <span>&#9993;</span>
+    </div>
+  </header>
+
+  <ng-stories-bar
+    [stories]="stories"
+    (storyOpen)="openStory($event)"
+  ></ng-stories-bar>
+
+  <div class="feed-placeholder">
+    <div class="post" *ngFor="let s of stories">
+      <div class="post-header">
+        <img [src]="s.user.avatar" class="post-avatar" [alt]="s.user.name" />
+        <span class="post-username">{{ s.user.name }}</span>
+      </div>
+      <img [src]="s.items[0].url" class="post-image" [alt]="s.user.name" />
+      <div class="post-actions">
+        <span>&#9825; Like</span>
+        <span>&#128172; Comment</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<ng-story-viewer
+  *ngIf="activeStoryIndex !== null"
+  [stories]="stories"
+  [startIndex]="activeStoryIndex"
+  (closed)="closeStory()"
+></ng-story-viewer>

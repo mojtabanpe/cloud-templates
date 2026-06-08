@@ -1,0 +1,56 @@
+<div class="viewer-overlay" (click)="close()">
+  <div class="viewer-container" (click)="$event.stopPropagation()">
+
+    <!-- Progress bars -->
+    <div class="progress-bars">
+      <div class="progress-track" *ngFor="let item of currentGroup.items; let i = index">
+        <div class="progress-fill" [style.width.%]="barWidth(i)"></div>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <div class="viewer-header">
+      <div class="user-info">
+        <img [src]="currentGroup.user.avatar" [alt]="currentGroup.user.name" class="user-avatar" />
+        <span class="user-name">{{ currentGroup.user.name }}</span>
+      </div>
+      <button class="close-btn" (click)="close()" aria-label="Close stories">&#x2715;</button>
+    </div>
+
+    <!-- Story media -->
+    <div class="story-content">
+      <img
+        *ngIf="currentItemType === 'image'"
+        [src]="currentItemUrl"
+        class="story-media"
+        [alt]="currentGroup.user.name + '\'s story'"
+        draggable="false"
+      />
+      <video
+        *ngIf="currentItemType === 'video'"
+        [src]="currentItemUrl"
+        class="story-media"
+        autoplay
+        muted
+        playsinline
+      ></video>
+    </div>
+
+    <!-- Navigation tap zones -->
+    <div
+      class="tap-zone left"
+      (pointerdown)="onPointerDown($event)"
+      (pointerup)="onPointerUp('left')"
+      (pointerleave)="onPointerUp('left')"
+      aria-label="Previous story"
+    ></div>
+    <div
+      class="tap-zone right"
+      (pointerdown)="onPointerDown($event)"
+      (pointerup)="onPointerUp('right')"
+      (pointerleave)="onPointerUp('right')"
+      aria-label="Next story"
+    ></div>
+
+  </div>
+</div>
