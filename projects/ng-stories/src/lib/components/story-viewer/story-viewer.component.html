@@ -39,6 +39,54 @@
       ></video>
     </div>
 
+    <!-- Story shapes (interactive overlays) -->
+    <button
+      *ngFor="let shape of currentItem.shapes"
+      class="story-shape"
+      [class]="'shape-' + shape.type"
+      [style.left.%]="shape.x"
+      [style.top.%]="shape.y"
+      [style.width.%]="shape.width"
+      [style.height.%]="shape.height"
+      [style.--shape-color]="shape.color || 'rgba(255,255,255,0.22)'"
+      [style.--shape-text-color]="shape.textColor || '#fff'"
+      (click)="onShapeClick($event, shape)"
+      [attr.aria-label]="shape.label || shape.id"
+    >
+      <span *ngIf="shape.icon" class="shape-icon">{{ shape.icon }}</span>
+      <span *ngIf="shape.label" class="shape-label">{{ shape.label }}</span>
+    </button>
+
+    <!-- Poll -->
+    <div class="poll-card" *ngIf="currentItem.poll" (click)="$event.stopPropagation()">
+      <p class="poll-question">{{ currentItem.poll.question }}</p>
+
+      <!-- Before voting -->
+      <div class="poll-options" *ngIf="!currentVotedId">
+        <button
+          *ngFor="let option of currentItem.poll.options"
+          class="poll-option-btn"
+          (click)="votePoll($event, option.id)"
+        >{{ option.label }}</button>
+      </div>
+
+      <!-- After voting: results -->
+      <div class="poll-results" *ngIf="currentVotedId">
+        <div
+          *ngFor="let option of currentItem.poll.options"
+          class="poll-result-row"
+          [class.poll-result-row--voted]="option.id === currentVotedId"
+        >
+          <div class="poll-result-bar">
+            <div class="poll-result-fill" [style.width.%]="pollPercent(currentItem.poll, option)"></div>
+            <span class="poll-result-label">{{ option.label }}</span>
+            <span class="poll-result-pct">{{ pollPercent(currentItem.poll, option) }}%</span>
+          </div>
+          <span class="poll-check" *ngIf="option.id === currentVotedId" aria-label="Your vote">✓</span>
+        </div>
+      </div>
+    </div>
+
     <!-- Navigation tap zones -->
     <div
       class="tap-zone left"
@@ -54,6 +102,48 @@
       (pointerleave)="onPointerUp('right')"
       aria-label="Next story"
     ></div>
+
+    <!-- Footer actions -->
+    <div class="story-footer" *ngIf="showLike || showShare || activeBadges.length">
+      <div class="footer-badges" *ngIf="activeBadges.length">
+        <button
+          *ngFor="let badge of activeBadges"
+          class="badge-btn"
+          (click)="onBadgeClick($event, badge)"
+          [attr.aria-label]="badge.label"
+        >
+          <span *ngIf="badge.icon" class="badge-icon">{{ badge.icon }}</span>
+          <span class="badge-label">{{ badge.label }}</span>
+        </button>
+      </div>
+      <div class="footer-actions">
+        <button
+          *ngIf="showLike"
+          class="action-btn like-btn"
+          [class.liked]="isLiked"
+          (click)="toggleLike($event)"
+          aria-label="Like"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </button>
+        <button
+          *ngIf="showShare"
+          class="action-btn share-btn"
+          (click)="share($event)"
+          aria-label="Share"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="18" cy="5" r="3"/>
+            <circle cx="6" cy="12" r="3"/>
+            <circle cx="18" cy="19" r="3"/>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+          </svg>
+        </button>
+      </div>
+    </div>
 
   </div>
 </div>

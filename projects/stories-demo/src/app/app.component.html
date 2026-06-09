@@ -29,9 +29,20 @@
 
 </div>
 
+<div class="share-toast" *ngIf="shareToast">{{ shareToast }}</div>
+
 <ng-story-viewer
   *ngIf="activeStoryIndex !== null"
   [stories]="stories"
   [startIndex]="activeStoryIndex"
+  [showLike]="true"
+  [showShare]="true"
+  [showBadges]="true"
+  [badges]="badges"
   (closed)="closeStory()"
+  (liked)="onLiked($event)"
+  (shared)="onShared($event)"
+  (badgeClicked)="onBadgeClicked($event)"
+  (shapeClicked)="onShapeClicked($event)"
+  (pollVoted)="onPollVoted($event)"
 ></ng-story-viewer>
